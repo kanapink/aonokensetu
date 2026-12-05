@@ -1,0 +1,78 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: #111; font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; }
+a { color: inherit; text-decoration: none; }
+.site-header { position: absolute; z-index: 5; inset: 0 0 auto; height: 180px; padding: 36px 11.2%; display: flex; justify-content: space-between; align-items: flex-start; }
+.logo { display: flex; flex-direction: column; align-items: center; line-height: 1; font-size: 34px; letter-spacing: .04em; color: #31373b; }
+.mountain { width: 80px; height: 35px; margin: 0 0 1px; overflow: visible; }
+.mountain path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.main-nav { display: flex; gap: clamp(36px, 4.3vw, 78px); padding-top: 23px; font-size: 22px; }
+.menu-toggle, .menu-close { display: none; }
+.hero { height: 53.1vw; max-height: 1155px; min-height: 620px; position: relative; background: #b5ddec; display: grid; place-items: center; overflow: hidden; }
+.hero:after { content: ""; position: absolute; bottom: -25%; left: 24%; width: 52%; height: 62%; opacity: .24; background: linear-gradient(140deg, transparent 40%, #f8ffff 40.2%, #f8ffff 41%, transparent 41.2%), linear-gradient(40deg, transparent 49%, #f8ffff 49.2%, #f8ffff 50%, transparent 50.2%); }
+.hero h1 { position: relative; z-index: 1; margin: 30px 0 0; font: 400 clamp(38px, 4vw, 76px)/1.4 sans-serif; letter-spacing: .04em; }
+.section h2 { text-align: center; font-weight: 400; font-size: 38px; margin: 0; }
+.news { padding: 125px 0 0; }
+.news-list { list-style: none; width: min(1095px, 76%); margin: 94px auto 0; padding: 0; }
+.news-list li { min-height: 88px; border-bottom: 1px solid #222; display: grid; grid-template-columns: 390px 1fr; align-items: center; font: 20px Arial, sans-serif; }
+.news-meta { display: flex; align-items: center; gap: 38px; }
+.news-meta time:before, .news-list p:before { content: '"'; }
+.news-meta time:after, .news-list p:after { content: '"'; }
+.news-meta span { border: 1px solid; padding: 7px 12px; font-size: 14px; }
+.news-list p { margin: 0; }
+.works { padding: 235px 0 145px; }
+.work-list { max-width: 1530px; margin: 130px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9%; padding: 0 3%; }
+.work-card { text-align: center; }
+.work-image { display: block; width: 100%; aspect-ratio: 1.5; overflow: hidden; }
+.work-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.work-card h3 { font-size: 28px; font-weight: 400; margin: 38px 0 34px; }
+.work-card p { margin: 0 auto; width: 68%; border-bottom: 1px solid; padding: 0 0 20px; font-size: 17px; }
+.detail-link { display: block; border-bottom: 1px solid; width: 68%; margin: 0 auto; padding: 17px 0; font-size: 19px; }
+.all-works { display: block; width: 280px; text-align: center; border: 1px solid; padding: 15px; font-size: 25px; margin: 82px auto 0; }
+.image-links { display: grid; grid-template-columns: repeat(3, 1fr); }
+.image-link { aspect-ratio: 1.15; display: grid; place-items: center; color: white; font-size: 44px; background-size: cover; background-position: center; position: relative; }
+.image-link:before { content: ""; position: absolute; inset: 0; background: rgba(24, 76, 127, .48); }
+.image-link span { z-index: 1; }
+.philosophy { background-image: url("images/company.png"); }
+.recruit { background-image: url("images/recruit.png"); }
+.contact { background-image: url("images/contact.png"); }
+.site-footer { min-height: 205px; background: #000; color: white; display: grid; grid-template-columns: 1fr 2fr; align-items: center; padding: 30px 0 20px; }
+.footer-logo { justify-self: start; color: white; font-size: 25px; }
+.footer-logo .mountain { width: 56px; height: 25px; }
+.site-footer nav { justify-self: end; display: flex; gap: 60px; padding-right: 3%; font-size: 22px; }
+.site-footer small { grid-column: 1 / -1; text-align: center; font-size: 15px; align-self: end; }
+@media (max-width: 960px) {
+  .site-header { height: 70px; padding: 8px 20px; align-items: flex-start; }
+  .logo { font-size: 15px; }
+  .mountain { width: 40px; height: 18px; margin-bottom: 0; }
+  .menu-toggle { display: flex; flex-direction: column; gap: 5px; border: 0; background: transparent; padding: 9px 11px; margin: 1px 0 0 auto; z-index: 12; }
+  .menu-toggle i { display: block; width: 32px; height: 3px; background: #6b6867; }
+  .main-nav { position: fixed; inset: 0; z-index: 11; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 40px; padding: 0 0 0 47%; background: rgba(255,255,255,.88); font-size: 22px; font-weight: bold; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .main-nav:before { content: ""; position: absolute; z-index: -1; inset: 0 62% 0 0; background: rgba(159,213,232,.65); }
+  .menu-close { display: block; position: absolute; right: 8%; top: 15px; border: 0; background: transparent; color: #706a69; font: 54px/1 Arial, sans-serif; }
+  body.menu-open .main-nav { opacity: 1; visibility: visible; }
+  body.menu-open .menu-toggle { visibility: hidden; }
+  .hero { height: 48vw; min-height: 300px; max-height: 480px; }
+  .hero h1 { font-size: clamp(19px, 3vw, 28px); margin-top: 0; }
+  .section h2 { font-size: 23px; }
+  .news { padding: 48px 20px 0; }
+  .news-list { width: 100%; margin: 23px auto 0; }
+  .news-list li { min-height: 128px; display: block; padding: 17px 0 20px; font-size: 15px; }
+  .news-meta { gap: 28px; height: 24px; }
+  .news-meta span { padding: 4px 9px; font-size: 12px; }
+  .news-list p { margin-top: 18px; }
+  .works { padding: 98px 0 100px; }
+  .work-list { display: flex; flex-direction: column; gap: 0; padding: 0 13.5%; margin: 28px auto 0; }
+  .work-card { margin-bottom: 0; }
+  .work-image { aspect-ratio: 1.5; }
+  .work-card h3 { font-size: 21px; margin: 24px 0 26px; }
+  .work-card p { width: 44%; font-size: 13px; padding-bottom: 14px; }
+  .detail-link { width: 44%; font-size: 15px; padding: 12px 0; }
+  .all-works { width: 210px; font-size: 18px; padding: 12px; margin-top: 49px; }
+  .image-links { display: flex; flex-direction: column; }
+  .image-link { aspect-ratio: .74; font-size: 42px; }
+  .site-footer { display: flex; flex-direction: column; min-height: 290px; padding: 35px 0 18px; gap: 0; }
+  .site-footer nav { display: flex; flex-direction: column; gap: 22px; padding: 0; align-items: center; font-size: 15px; margin: 0 auto 28px; order: 0; }
+  .footer-logo { order: 1; margin-bottom: 26px; }
+  .site-footer small { order: 2; font-size: 12px; }
+}
