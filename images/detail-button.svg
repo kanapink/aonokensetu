@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="47.8" viewBox="0 0 300 47.8">
+  <line x1="0" y1="0.5" x2="300" y2="0.5" stroke="#111" stroke-width="1"/>
+  <text x="150" y="31" text-anchor="middle" fill="#111" font-family="Yu Mincho Light, Yu Mincho, serif" font-size="18">▷ 詳細を見る</text>
+  <line x1="0" y1="47.3" x2="300" y2="47.3" stroke="#111" stroke-width="1"/>
+</svg>
